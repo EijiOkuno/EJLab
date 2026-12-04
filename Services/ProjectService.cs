@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Net.Http.Json;
 using EjLab.Models;
 
@@ -59,9 +61,17 @@ public class ProjectService
 	{
 		// すでに読み込み済みならキャッシュを返す
 		if (_cache is not null) return _cache;
+		
+		// enum を文字列で読めるようにする設定
+		var jsonOptions = new JsonSerializerOptions
+		{
+			Converters = { new JsonStringEnumConverter() }
+		};
 
 		// wwwroot/data/Projects.json を取得してデシリアライズ
-		var projects = await _httpClient.GetFromJsonAsync<List<Project>>("data/Projects.json");
+		var projects = await _httpClient.GetFromJsonAsync<List<Project>>(
+			"data/Projects.json",
+			jsonOptions);
 
 		// 取得失敗時は空リストにして画面側で扱いやすくする
 		_cache = projects ?? new List<Project>();

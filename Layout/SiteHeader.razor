@@ -1,19 +1,15 @@
 @*
-  サイト共通ヘッダー
-  - ロゴ（トップへ戻る）
-  - メインナビゲーション（Home / Projects / About）
+	サイト共通ヘッダー
+	- ネオン風ロゴ
+	- Home / Projects / About
 *@
 
 <header class="site-header">
-	<div class="site-header__inner">
-		@* ロゴ。クリックでトップページへ *@
-		<a class="site-logo" href="/">EJ LAB</a>
-
+	<a class="site-logo" href="/">EJ LAB</a>
 		@* NavLink は現在ページに "active" クラスを自動付与する *@
 		<nav class="site-nav" aria-label="メインナビゲーション">
 				<NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
 				<NavLink href="/projects">Projects</NavLink>
 				<NavLink href="/about">About</NavLink>
 		</nav>
-	</div>
 </header>

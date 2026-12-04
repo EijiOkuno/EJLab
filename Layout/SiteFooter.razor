@@ -1,0 +1,27 @@
+@*
+  サイト共通フッター
+  - サイト名・タグライン
+  - 外部リンク（GitHub）
+  - コピーライト
+*@
+
+<footer class="site-footer">
+	<div class="site-footer__inner">
+			@* ブランド情報 *@
+			<div>
+					<strong>EJ LAB</strong>
+					<p>Building Ideas Into Reality.</p>
+			</div>
+
+			@* 外部リンク。URLは後で自分のGitHubに差し替える *@
+			<div>
+					<a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+			</div>
+			
+			@* コピーライト。年は実行時の現在年を表示 *@
+			<div>
+					<p>&copy; @DateTime.Now.Year EJ LAB</p>
+					<p>Designed &amp; Developed by EJ.</p>
+			</div>
+	</div>
+</footer>

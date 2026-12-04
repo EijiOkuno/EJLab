@@ -1,3 +1,18 @@
-﻿@inherits LayoutComponentBase
+﻿@*
+  全ページ共通レイアウト
+  Header → 各ページ本体(@Body) → Footer の順で組み立てる
+*@
+@inherits LayoutComponentBase
 
-@Body
+<div class="site">
+	@* 共通ヘッダー *@
+	<SiteHeader />
+	
+	@* 各ページの内容がここに入る *@
+	<main class="site-main">
+			@Body
+	</main>
+
+	@* 共通フッター *@
+	<SiteFooter />
+</div>

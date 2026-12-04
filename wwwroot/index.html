@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- サイトの言語を日本語に設定 -->
+<html lang="ja">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EjLab</title>
+    <!-- ブラウザタブに表示されるタイトル -->
+    <title>EJ LAB</title>
     <base href="/" />
     <link rel="preload" id="webassembly" />
+
+    <!-- 日本語対応フォント（IBM Plex Sans JP）を読み込む -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <!-- アプリ共通CSS（ダークテーマ・レイアウト） -->
     <link rel="stylesheet" href="css/app.css" />
     <!-- If you add any scoped CSS files, uncomment the following to load them
     <link href="EjLab.styles.css" rel="stylesheet" /> -->
@@ -14,6 +23,7 @@
 </head>
 
 <body>
+    <!-- Blazor アプリのマウント先。読み込み完了までローディング表示 -->
     <div id="app">
         <svg class="loading-progress">
             <circle r="40%" cx="50%" cy="50%" />
@@ -22,6 +32,7 @@
         <div class="loading-progress-text"></div>
     </div>
 
+    <!-- 実行時エラー発生時に表示されるUI（テンプレート標準） -->
     <div id="blazor-error-ui">
         An unhandled error has occurred.
         <a href="." class="reload">Reload</a>

@@ -1,0 +1,44 @@
+@*
+	制作物一覧ページ
+	全プロジェクトをカードで表示する
+*@
+@page "/projects"
+@inject ProjectService ProjectService
+
+<PageTitle>Projects — EJ LAB</PageTitle>
+
+<section class="section">
+	<div class="section__header">
+		<h1 class="section__title">Projects</h1>
+		<p class="section__lead">これまでに開発したアプリケーション・取り組みの一覧です。</p>
+	</div>
+	@if (_projects is null)
+	{
+		<p>読み込み中...</p>
+	}
+	else if (_projects.Count == 0)
+	{
+		<p>公開中のプロジェクトはまだありません。</p>
+	}
+	else
+	{
+		<div class="project-grid">
+			@foreach (var project in _projects)
+			{
+				<ProjectCard Project="project" />
+			}
+		</div>
+	}
+</section>
+
+@code {
+	private IReadOnlyList<Project>? _projects;
+
+	/// <summary>
+	/// 一覧用に全プロジェクトを読み込む。
+	/// </summary>
+	protected override async Task OnInitializedAsync()
+	{
+		_projects = await ProjectService.GetProjectsAsync();
+	}
+}

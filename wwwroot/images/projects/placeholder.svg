@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <!-- 背景（サイトのサブ背景に近い色） -->
+  <rect width="1200" height="750" fill="#141416"/>
+  <!-- 薄い枠線 -->
+  <rect x="24" y="24" width="1152" height="702" fill="none" stroke="#27272a" stroke-width="2"/>
+  <!-- 中央テキスト -->
+  <text x="50%" y="48%" fill="#f4f4f5" font-family="IBM Plex Sans JP, Hiragino Sans, sans-serif"
+        font-size="42" font-weight="700" text-anchor="middle">EJ LAB</text>
+  <text x="50%" y="56%" fill="#a1a1aa" font-family="IBM Plex Sans JP, Hiragino Sans, sans-serif"
+        font-size="22" text-anchor="middle">Project Image</text>
+</svg>

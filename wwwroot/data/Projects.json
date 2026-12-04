@@ -1,0 +1,58 @@
+[
+	{
+		"slug": "myfinance",
+		"title": "MyFinance",
+		"tagline": "家庭の収支と資産を、わかりやすく管理する。",
+		"summary": "収入・支出・口座・予算をまとめて管理するデスクトップアプリケーション。",
+		"description": "家庭の収支や資産を一元管理するためのアプリケーション。日々の記録から予算管理、ダッシュボードでの可視化までを想定している。",
+		"background": "家計管理を自分の運用に合わせてカスタマイズしたく、既存サービスでは不足する部分を補う目的で企画した。",
+		"category": "Utility",
+		"status": "InDevelopment",
+		"technologies": ["C#", ".NET", "WPF"],
+		"features": [
+			"収入・支出管理",
+			"口座管理",
+			"予算管理",
+			"ダッシュボード",
+			"CSVバックアップ"
+		],
+		"architecture": "デスクトップクライアントとしてローカルでデータを管理する構成を想定。詳細は開発の進行に合わせて更新する。",
+		"challenges": "データモデルの設計と、家計の実運用に耐える入力体験の両立が課題。",
+		"futurePlans": "予算アラート、グラフ分析、バックアップ運用の改善を検討。",
+		"learnings": "個人開発でも要件定義と画面設計を先に固める重要性を再確認している。",
+		"imagePath": "images/projects/placeholder.svg",
+		"imageAlt": "MyFinance のイメージ画像",
+		"gitHubUrl": "",
+		"demoUrl": "",
+		"isFeatured": true,
+		"sortOrder": 1
+	},
+	{
+		"slug": "nextstorystudio",
+		"title": "NextStoryStudio",
+		"tagline": "AIを活用して、物語から動画制作までを支援する。",
+		"summary": "キャラクター設定からストーリー・シーン管理、AI動画生成までを支援するソフトウェア。",
+		"description": "AIを活用した動画制作支援ソフトウェア。企画から制作フローをつなぎ、創作の反復を速くすることを目指す。",
+		"background": "ストーリー制作と動画生成の工程が分断されやすい課題を、一つの制作環境としてまとめたいと考えて企画した。",
+		"category": "AI / Machine Learning",
+		"status": "Planning",
+		"technologies": ["C#", "AI API"],
+		"features": [
+			"キャラクター設定",
+			"ストーリー制作",
+			"シーン管理",
+			"AI動画生成",
+			"動画の拡張・編集"
+		],
+		"architecture": "企画段階のため、構成は今後の技術検証を踏まえて決定する。",
+		"challenges": "生成品質と制作ワークフローの統合方法が未確定。",
+		"futurePlans": "まずキャラクター設定とシーン管理のプロトタイプから着手する予定。",
+		"learnings": "企画段階では、できることとできないことを明確に切り分けることが重要。",
+		"imagePath": "images/projects/placeholder.svg",
+		"imageAlt": "NextStoryStudio のイメージ画像",
+		"gitHubUrl": "",
+		"demoUrl": "",
+		"isFeatured": true,
+		"sortOrder": 2
+	}
+]

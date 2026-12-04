@@ -1,8 +1,6 @@
 ﻿@*
 	トップページ
-	- Hero：コンセプトと Projects への導線
-	- Featured Projects：おすすめ制作物
-	- Introduction：EJ LAB の活動紹介
+	Hero → Featured → Introduction
 *@
 @page "/"
 @inject ProjectService ProjectService
@@ -11,27 +9,34 @@
 
 @* ---------- Hero ---------- *@
 <section class="hero">
-	<p class="hero__brand">EJ LAB</p>
-	<h1 class="hero__title">Building Ideas Into Reality.</h1>
-	<p class="hero__lead">A space where creativity meets technology.</p>
-	<p class="hero__lead-ja">アイデアを技術で形にする、個人開発ラボ。</p>
-	<a class="button" href="/projects">Projects を見る</a>
+	@* 背景のぼかし光 *@
+	<div class="hero__glow" style="width:180px;height:180px;left:6%;top:40px;background:#ff4d8d55"></div>
+	<div class="hero__glow" style="width:120px;height:120px;left:22%;top:260px;background:#ffb35c44"></div>
+	<div class="hero__glow" style="width:220px;height:220px;right:5%;top:20px;background:#ffb35c3a"></div>
+	<div class="hero__glow" style="width:140px;height:140px;right:20%;top:300px;background:#ff4d8d44"></div>
+	
+	<div class="hero__content">
+		<p class="eb">Personal Development Lab</p>
+		<h1 class="hero__title">EJ LAB</h1>
+		<p class="hero__tagline">Building Ideas Into Reality.</p>
+		<p class="hero__lead">アイデアを技術で形にする。夜更けのカウンターで、ひとつずつ。</p>
+		<a class="button" href="/projects">Projects を見る →</a>
+	</div>
 </section>
 
-@* ---------- Featured Projects ---------- *@
-<section class="section">
-	<div class="section__header">
-		<h2 class="section__title">Featured Projects</h2>
-		<p class="section__lead">いま注目している制作物です。</p>
-	</div>
-	
+<div class="hero-divider" aria-hidden="true"></div>
+
+<section class="sec">
+	<p class="eb">What I Build</p>
+	<h2 class="h2">Featured Projects</h2>
+
 	@if (_featured is null)
 	{
-		<p>読み込み中...</p>
+		<p class="mt">NowLoading...</p>
 	}
 	else if (_featured.Count == 0)
 	{
-		<p>表示できるプロジェクトがありません。</p>
+		<p class="mt">表示できるプロジェクトがありません。</p>
 	}
 	else
 	{
@@ -44,28 +49,19 @@
 	}
 </section>
 
-@* ---------- Introduction ---------- *@
-<section class="section">
-	<div class="section__header">
-			<h2 class="section__title">About EJ LAB</h2>
-			<p class="section__lead">
-					EJ LABは、ソフトウェア・AI・クリエイティブテクノロジーなど、
-					興味を持った技術を活用して制作した作品を紹介する個人開発ラボです。
-			</p>
-			<p class="section__lead">
-					単なる成果物の並べ方ではなく、目的・技術選定・設計・課題解決の過程も記録します。
-			</p>
-			<a class="text-link" href="/about">自己紹介を見る</a>
-	</div>
+<section class="sec" style="padding-bottom: 48px;">
+	<p class="eb">How I Build</p>
+	<h2 class="h2">About EJ LAB</h2>
+	<p style="max-width:720px;line-height:1.9;color:#d8c6ba;margin:0 0 18px;">
+		EJ LABは、ソフトウェア・AI・クリエイティブテクノロジーなど、
+		興味を持った技術を活用して制作した作品を紹介する個人開発ラボです。
+	</p>
+	<a class="text-link" href="/about">自己紹介を見る →</a>
 </section>
 
 @code {
-	// Featured 用のプロジェクト一覧（null = 未読込）
 	private IReadOnlyList<Project>? _featured;
 
-	/// <summary>
-	/// ページ初期表示時に Featured プロジェクトを読み込む。
-	/// </summary>
 	protected override async Task OnInitializedAsync()
 	{
 		_featured = await ProjectService.GetFeaturedProjectsAsync();

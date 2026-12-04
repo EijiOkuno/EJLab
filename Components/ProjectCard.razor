@@ -1,7 +1,5 @@
 @*
-	プロジェクトカード（一覧・Featured で再利用）
-	- 画像 / タイトル / 概要 / カテゴリ / 技術 / 状況
-	- 詳細ページへのリンク
+	プロジェクトカード
 *@
 
 @* 親コンポーネントから渡されるプロジェクト1件 *@
@@ -10,38 +8,32 @@
 	public Project Project { get; set; } = default!;
 }
 
-<article class="project-card">
-	<a class="project-card__link" href="@($"/projects/{Project.Slug}")">
-		@* 画像がある場合のみ表示 *@
+
+<a class="project-card" href="@($"/projects/{Project.Slug}")">
+	<div class="project-card__image-wrap">
 		@if (!string.IsNullOrWhiteSpace(Project.ImagePath))
 		{
-			<div class="project-card__image-wrap">
 			<img class="project-card__image"
 					 src="@Project.ImagePath"
 					 alt="@Project.ImageAlt"
 					 loading="lazy" />
-			</div>
 		}
-
-		<div class="project-card__body">
-			<div class="project-card__meta">
-				<span class="project-card__category">@Project.Category</span>
-				<span class="project-card__status">@GetStatusLabel(Project.Status)</span>
-			</div>
-
-			<h3 class="project-card__title">@Project.Title</h3>
-			<p class="project-card__summary">@Project.Summary</p>
-
-			@* 使用技術（多すぎると散らかるので先頭いくつか） *@
-			<ul class="tech-list">
-				@foreach (var tech in Project.Technologies.Take(4))
-				{
-					<li class="tech-list__item">@tech</li>
-				}
-			</ul>
-		</div>
-	</a>
-</article>
+	</div>
+	
+	<div class="project-card__meta">
+		<h3 class="project-card__title">@Project.Title</h3>
+		<span class="project-card__status">@GetStatusLabel(Project.Status)</span>
+	</div>
+	
+	<p class="project-card__summary">@Project.Summary</p>
+	
+	<ul class="tech-list">
+		@foreach (var tech in Project.Technologies.Take(4))
+		{
+			<li class="tech-list__item">@tech</li>
+		}
+	</ul>
+</a>
 
 @code {
 	/// <summary>

@@ -11,5 +11,7 @@ public enum ProjectStatus
 	/// <summary>開発中</summary>
 	InDevelopment,
 	/// <summary>完成</summary>
-	Completed
+	Completed,
+	/// <summary>完成(追加開発)</summary>
+	PostRelease
 }

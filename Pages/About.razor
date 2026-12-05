@@ -1,83 +1,43 @@
 @*
-  About（自己紹介）ページ
-  Profile / Skills / Career / Links を表示する
+  About
+  モックの「Who's behind the bar」構成に寄せる
 *@
 @page "/about"
 
 <PageTitle>About — EJ LAB</PageTitle>
 
-<section class="section">
-	<div class="section__header">
-		<h1 class="section__title">About</h1>
-			<p class="section__lead">エンジニアとしてのプロフィールと、EJ LAB の活動について。</p>
-		</div>
-</section>
+<section class="sec about-page">
+	<p class="eb">Who's behind the bar</p>
+	<h1 class="h2">About</h1>
 
-@* ---------- Profile ---------- *@
-<section class="section detail-block">
-	<h2>Profile</h2>
-		<p>
-			アイデアを技術で形にすることをテーマに、個人開発を続けています。
-			制作物そのものに加え、技術選定や設計・課題解決の過程も公開します。
-		</p>
-		<ul>
-			<li>興味領域：C# / .NET / Blazor / AI 活用</li>
-			<li>目標：学習と制作を循環させ、公開できる成果物を積み上げる</li>
-		</ul>
-</section>
-
-@* ---------- Skills ---------- *@
-<section class="section detail-block">
-	<h2>Skills</h2>
-
-	<h3>Programming Languages</h3>
-	<ul class="tech-list">
-			<li class="tech-list__item">C#</li>
-			<li class="tech-list__item">SQL</li>
-	</ul>
-
-	<h3>Frameworks</h3>
-	<ul class="tech-list">
-		<li class="tech-list__item">.NET</li>
-		<li class="tech-list__item">Blazor WebAssembly</li>
-	</ul>
+	<p class="body-text">
+		製造業からIT業界へ転職したエンジニア。C#とBlazorを学びながら、
+		アイデアを形にする個人開発を続けています。
+	</p>
 	
-	<h3>Database</h3>
-	<ul class="tech-list">
-		<li class="tech-list__item">（学習・実務に合わせて追記）</li>
-	</ul>
+	<div class="two-col" style="margin-top:36px;">
+		<div>
+			<h2 class="eb">Skills</h2>
+			<span class="tg">C#</span>
+			<span class="tg">.NET 10</span>
+			<span class="tg">Blazor WebAssembly</span>
+			<span class="tg">Git / GitHub</span>
+			<span class="tg">Cursor</span>
+		</div>
+		<div>
+			<h2 class="eb">Links</h2>
+			<a class="text-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+		</div>
+  </div>
 
-	<h3>Development Tools</h3>
-	<ul class="tech-list">
-		<li class="tech-list__item">Git</li>
-		<li class="tech-list__item">GitHub</li>
-		<li class="tech-list__item">Cursor</li>
-	</ul>
-
-	<h3>Infrastructure</h3>
-	<ul class="tech-list">
-		<li class="tech-list__item">Cloudflare Pages（予定）</li>
-	</ul>
-</section>
-
-@* ---------- Career ---------- *@
-<section class="section detail-block">
-	<h2>Career</h2>
-	<p>
-		製造業から IT 業界への転職を経て、ソフトウェア開発に取り組んでいます。
-		現場課題を技術で解く姿勢を大切にしています。
-	</p>
-	<p>
-		今後は .NET を軸にしつつ、AI やクリエイティブテクノロジー領域にも挑戦していきます。
-	</p>
-</section>
-
-@* ---------- Links ---------- *@
-<section class="section detail-block">
-	<h2>Links</h2>
-	<div class="link-row">
-		<a class="button" href="https://github.com/" target="_blank" rel="noopener noreferrer">
-			GitHub
-		</a>
+	<div class="detail-block" style="margin-top:36px;">
+		<h2>Career</h2>
+		<p>
+			製造業から IT 業界への転職を経て、ソフトウェア開発に取り組んでいます。
+			現場課題を技術で解く姿勢を大切にしています。
+		</p>
+		<p>
+			今後は .NET を軸にしつつ、AI やクリエイティブテクノロジー領域にも挑戦していきます。
+		</p>
 	</div>
 </section>

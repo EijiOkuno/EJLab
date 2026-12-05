@@ -4,7 +4,7 @@
 	 index.html からはこのファイルだけを link する。
 	 ========================================================= */
 
-	 @import url("tokens.css");      /* 変数 */
+@import url("tokens.css");      /* 変数 */
 @import url("base.css");        /* リセット・基本 */
 @import url("layout.css");      /* 骨格・ヘッダー・フッター */
 @import url("components.css");  /* 再利用UI */

@@ -1,0 +1,30 @@
+[
+	{
+		"slug": "why-blazor-wasm",
+		"number": "B-001",
+		"title": "なぜ Blazor WebAssembly でポートフォリオを作るか",
+		"category": "Learning",
+		"date": "2026-03-02",
+		"paragraphs": [
+			"C# の学習成果をそのまま公開物にできる点が大きい。",
+			"静的ホストでも動くため、Cloudflare Pages との相性も良い。"
+		],
+		"code": "dotnet new blazorwasm -n EjLab -o . --empty",
+		"projectSlug": null,
+		"sortOrder": 1
+	},
+	{
+		"slug": "design-night-bar",
+		"number": "B-002",
+		"title": "夜のバーをモチーフにしたUIの狙い",
+		"category": "Design",
+		"date": "2026-03-06",
+		"paragraphs": [
+			"制作の夜更け感を残しつつ、作品が主役になる余白を意識した。",
+			"ネオンは装飾として使い、本文の可読性を落とさない範囲に抑えている。"
+		],
+		"code": null,
+		"projectSlug": null,
+		"sortOrder": 2
+	}
+]

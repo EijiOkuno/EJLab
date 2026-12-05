@@ -6,15 +6,22 @@ using EjLab.Services;
 // Blazor WebAssembly ホストを作成する
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
-// ルートコンポーネントを登録（アプリ本体と <head> 用）
+// 画面のルートコンポーネントを登録
+// #app … アプリ本体
+// head::after … <title> などを書き込むための出口
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
-// 静的ファイル取得用 HttpClient（BaseAddress はサイトのルート）
+// 静的ファイル（JSON など）を取るための HttpClient
+// BaseAddress はサイトのルート（例: http://localhost:5188/）
 builder.Services.AddScoped(sp =>
 	new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
-// プロジェクト情報サービスを DI コンテナに登録
+// プロジェクト情報サービス（Projects.json）
 builder.Services.AddScoped<ProjectService>();
 
+// 記事情報サービス（Reports.json / BlogPosts.json）
+builder.Services.AddScoped<ArticleService>();
+
+// ホストを組み立ててアプリを起動する
 await builder.Build().RunAsync();

@@ -7,7 +7,7 @@
 		"description": "ブラウザ上でキャラクター付き AI と会話できる体験を目指したプロジェクト。起動時のブートシーケンスとロゴ演出、Gemini による人格付き応答、ElevenLabs による音声読み上げとリップシンク、感情に応じた表情制御を組み合わせる。ユーザーが「いいね」した返答をローカルに蓄え、以降のプロンプトに反映する好み学習も備える。",
 		"background": "『STEINS;GATE 0』で「アマデウス牧瀬紅莉栖」と対話する場面に強く惹かれ、起動から会話まで一続きの体験を味わいたいと思い制作した。「アマデウス牧瀬紅莉栖」そのもののビジュアルを自作するのは難しく、Live2D として提供されていたイプシロンを採用した。Amadeus 風の演出と音声付きキャラクターで、日常から話しかけられる相手を目指している。",
 		"category": "Entertainment",
-		"status": "Completed",
+		"status": "PostRelease",
 		"technologies": [
 			"TypeScript",
 			"React",
@@ -37,8 +37,8 @@
 		"gitHubUrl": "https://github.com/EijiOkuno/amadeus001",
 		"demoUrl": "https://amadeus001.pages.dev/",
 		"isFeatured": true,
-		"sortOrder": 2,
-		"progress": 82,
+		"sortOrder": 1,
+		"progress": 100,
 		"phases": [
 			{
 				"name": "キャラ・要件",
@@ -173,7 +173,7 @@
 		"gitHubUrl": "",
 		"demoUrl": "",
 		"isFeatured": true,
-		"sortOrder": 1,
+		"sortOrder": 2,
 		"progress": 42,
 		"phases": [
 			{ "name": "要件定義", "description": "家計管理の対象範囲を整理", "state": "Done", "statusLabel": "完了" },
@@ -217,7 +217,7 @@
 		"gitHubUrl": "",
 		"demoUrl": "",
 		"isFeatured": true,
-		"sortOrder": 2,
+		"sortOrder": 3,
 		"progress": 12,
 		"phases": [
 			{ "name": "企画", "description": "制作フローの仮説整理", "state": "InProgress", "statusLabel": "進行中" },

@@ -63,7 +63,7 @@ public class ProjectService
 		if (_cache is not null) return _cache;
 		
 		// enum を文字列で読めるようにする設定
-		var jsonOptions = new JsonSerializerOptions
+		var jsonOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web)
 		{
 			Converters = { new JsonStringEnumConverter() }
 		};

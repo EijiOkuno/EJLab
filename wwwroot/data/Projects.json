@@ -25,7 +25,23 @@
 		"gitHubUrl": "",
 		"demoUrl": "",
 		"isFeatured": true,
-		"sortOrder": 1
+		"sortOrder": 1,
+		"progress": 42,
+		"phases": [
+			{ "name": "要件定義", "description": "家計管理の対象範囲を整理", "state": "Done", "statusLabel": "完了" },
+			{ "name": "画面設計", "description": "主要画面の構成を決める", "state": "Done", "statusLabel": "完了" },
+			{ "name": "データモデル", "description": "口座・取引・予算の設計", "state": "InProgress", "statusLabel": "進行中" },
+			{ "name": "実装", "description": "主要機能の実装", "state": "InProgress", "statusLabel": "進行中" },
+			{ "name": "公開準備", "description": "配布・説明資料の整備", "state": "Todo", "statusLabel": "未着手" }
+		],
+		"featureProgress": [
+			{ "name": "収入・支出管理", "description": "", "state": "InProgress", "statusLabel": "進行中" },
+			{ "name": "口座管理", "description": "", "state": "InProgress", "statusLabel": "進行中" },
+			{ "name": "予算管理", "description": "", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "ダッシュボード", "description": "", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "CSVバックアップ", "description": "", "state": "Todo", "statusLabel": "未着手" }
+		],
+		"relatedReportSlugs": ["myfinance-data-model"]
 	},
 	{
 		"slug": "nextstorystudio",
@@ -53,6 +69,22 @@
 		"gitHubUrl": "",
 		"demoUrl": "",
 		"isFeatured": true,
-		"sortOrder": 2
+		"sortOrder": 2,
+		"progress": 12,
+		"phases": [
+			{ "name": "企画", "description": "制作フローの仮説整理", "state": "InProgress", "statusLabel": "進行中" },
+			{ "name": "技術検証", "description": "AI API の検証", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "プロトタイプ", "description": "キャラクター/シーン管理", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "統合", "description": "生成と編集の接続", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "公開準備", "description": "デモと説明の整備", "state": "Todo", "statusLabel": "未着手" }
+		],
+		"featureProgress": [
+			{ "name": "キャラクター設定", "description": "", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "ストーリー制作", "description": "", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "シーン管理", "description": "", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "AI動画生成", "description": "", "state": "Todo", "statusLabel": "未着手" },
+			{ "name": "動画の拡張・編集", "description": "", "state": "Todo", "statusLabel": "未着手" }
+		],
+		"relatedReportSlugs": ["nextstory-scope"]
 	}
 ]

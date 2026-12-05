@@ -1,0 +1,59 @@
+@*
+	ブログ詳細ページ
+	URL例: /blog/why-blazor-wasm
+*@
+@page "/blog/{Slug}"
+@inject ArticleService ArticleService
+
+<PageTitle>@(_item?.Title ?? "Blog") — EJ LAB</PageTitle>
+
+@if (_loading)
+{
+	<p class="sec mt">読み込み中...</p>
+}
+else if (_item is null)
+{
+	<section class="sec">
+		<h1 class="h2">Post not found</h1>
+		<a class="button" href="/blog">← Blog</a>
+	</section>
+}
+else
+{
+	<section class="sec article-detail">
+		<a class="mt" href="/blog">← Blog</a>
+
+		<p class="eb" style="margin-top:20px;">@_item.Category</p>
+		<h1 class="project-detail__title" style="font-size:46px;">@_item.Title</h1>
+		<p class="mt">@_item.Date</p>
+
+		<div class="article-hero" aria-hidden="true"></div>
+			@foreach (var paragraph in _item.Paragraphs)
+				{
+					<p class="body-text">@paragraph</p>
+				}
+
+				@if (!string.IsNullOrWhiteSpace(_item.Code))
+				{
+					<pre class="code-block">@_item.Code</pre>
+				}
+	</section>
+}
+
+@code {
+	[Parameter]
+	public string Slug { get; set; } = string.Empty;
+
+	private Article? _item;
+	private bool _loading = true;
+
+	/// <summary>
+	/// slug をもとにブログ1件を取得
+	/// </summary>
+	protected override async Task OnParametersSetAsync()
+	{
+		_loading = true;
+		_item = await ArticleService.GetBlogBySlugAsync(Slug);
+		_loading = false;
+	}
+}

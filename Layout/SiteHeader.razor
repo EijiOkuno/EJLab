@@ -1,18 +1,41 @@
 @*
 	サイト共通ヘッダー
-	ナビ: Home / Projects / Reports / Blog / About
+	- PC: 横並びナビ
+	- スマホ: ハンバーガーで開閉
 *@
 
 <header class="site-header">
-	@* ロゴ。トップへ戻る *@
-	<a class="site-logo" href="/">EJ LAB</a>
+	<a class="site-logo" href="/" @onclick="CloseMenu">EJ LAB</a>
 
-	@* 現在ページには active クラスが付く *@
-	<nav class="site-nav" aria-label="メインナビゲーション">
-		<NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
-		<NavLink href="/projects">Projects</NavLink>
-		<NavLink href="/reports">Reports</NavLink>
-		<NavLink href="/blog">Blog</NavLink>
-		<NavLink href="/about">About</NavLink>
+	@* スマホ専用の開閉ボタン *@
+	<button class="nav-toggle"
+					type="button"
+					aria-label="メニューを開閉"
+					aria-expanded="@_isOpen"
+					@onclick="ToggleMenu">
+			@* 三本線 / 閉じる表示切替 *@
+			<span class="nav-toggle__bar"></span>
+			<span class="nav-toggle__bar"></span>
+			<span class="nav-toggle__bar"></span>
+	</button>
+
+	@* 開いているときだけ is-open が付く *@
+	<nav class="site-nav @(_isOpen ? "is-open" : null)" aria-label="メインナビゲーション">
+			<NavLink href="/" Match="NavLinkMatch.All" @onclick="CloseMenu">Home</NavLink>
+			<NavLink href="/projects" @onclick="CloseMenu">Projects</NavLink>
+			<NavLink href="/reports" @onclick="CloseMenu">Reports</NavLink>
+			<NavLink href="/blog" @onclick="CloseMenu">Blog</NavLink>
+			<NavLink href="/about" @onclick="CloseMenu">About</NavLink>
 	</nav>
 </header>
+
+@code {
+	// true = メニュー展開中
+	private bool _isOpen;
+
+	/// <summary>ハンバーガー押下で開閉</summary>
+	private void ToggleMenu() => _isOpen = !_isOpen;
+
+	/// <summary>リンク遷移後にメニューを閉じる</summary>
+	private void CloseMenu() => _isOpen = false;
+}

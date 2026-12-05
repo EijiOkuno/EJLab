@@ -1,5 +1,153 @@
 [
 	{
+		"slug": "amadeus001",
+		"title": "アマデウスver1",
+		"tagline": "AI アシスタント とチャットで話す。",
+		"summary": "『STEINS;GATE 0』のAmadeus風の起動演出 と Live2Dサンプルキャラクター「イプシロン」とチャットできるアプリ。",
+		"description": "ブラウザ上でキャラクター付き AI と会話できる体験を目指したプロジェクト。起動時のブートシーケンスとロゴ演出、Gemini による人格付き応答、ElevenLabs による音声読み上げとリップシンク、感情に応じた表情制御を組み合わせる。ユーザーが「いいね」した返答をローカルに蓄え、以降のプロンプトに反映する好み学習も備える。",
+		"background": "『STEINS;GATE 0』で「アマデウス牧瀬紅莉栖」と対話する場面に強く惹かれ、起動から会話まで一続きの体験を味わいたいと思い制作した。「アマデウス牧瀬紅莉栖」そのもののビジュアルを自作するのは難しく、Live2D として提供されていたイプシロンを採用した。Amadeus 風の演出と音声付きキャラクターで、日常から話しかけられる相手を目指している。",
+		"category": "Entertainment",
+		"status": "Completed",
+		"technologies": [
+			"TypeScript",
+			"React",
+			"Vite",
+			"Cloudflare Pages",
+			"Pixi.js",
+			"Live2D Cubism",
+			"Zustand",
+			"Gemini API",
+			"ElevenLabs"
+		],
+		"features": [
+			"『STEINS;GATE 0』のAmadeus風の起動演出",
+			"Live2D キャラクター表示",
+			"AI チャット（イプシロン）",
+			"音声読み上げとリップシンク",
+			"感情連動の表情・モーション",
+			"チャット履歴パネル",
+			"いいねによる好み学習",
+			"モバイル向けレイアウト"
+		],
+		"architecture": "React SPA を Vite でビルドし、Cloudflare Pages に静的配信する。チャット（Gemini）と TTS（ElevenLabs）は Pages Functions 経由で API キーをサーバー側に保持する。クライアントは Zustand で会話状態を管理し、Pixi.js と pixi-live2d-display で Live2D を描画する。好みの返答例は localStorage に最大 5 件保存し、送信時にプロンプトへ反映する。",
+		"challenges": "音声の長さとタイプライター表示・口パクの同期、モバイルブラウザでの音声アンロックとビューポート固定、キャラクター口調を JSON 応答で安定させること。チャットは Gemini の無料枠で運用しており、1 日あたりのリクエスト数に上限があるため、利用が集中すると応答できない時間が出る可能性がある。",
+		"learnings": "外部 API は Edge Functions でプロキシする構成が安全で運用しやすい。Live2D と Web Audio の統合はタイミング調整が肝。人格付き LLM は構造化出力にすると演出レイヤーと連携しやすい。LLM を無料枠のみで公開するとコストは抑えられる一方、レート制限がユーザー体験のボトルネックになりやすい。",
+		"imagePath": "images/projects/amadeus.webp",
+		"imageAlt": "Amadeus001 のノートPCとスマホの画面イメージ（イプシロンとチャット UI）",
+		"gitHubUrl": "https://github.com/EijiOkuno/amadeus001",
+		"demoUrl": "https://amadeus001.pages.dev/",
+		"isFeatured": true,
+		"sortOrder": 2,
+		"progress": 82,
+		"phases": [
+			{
+				"name": "キャラ・要件",
+				"description": "イプシロンの人格と応答フォーマットの定義",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "起動演出",
+				"description": "ブート画面・ロゴ・音声アンロック",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "Live2D 統合",
+				"description": "表示・表情・呼吸・揺れ・モバイルレイアウト",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "対話パイプライン",
+				"description": "Gemini チャット・ElevenLabs TTS・ダイアログ再生",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "UX 拡張",
+				"description": "履歴パネル・いいね学習・モバイル入力",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "公開",
+				"description": "Cloudflare Pages へのデプロイと公開",
+				"state": "Done",
+				"statusLabel": "完了"
+			}
+		],
+		"featureProgress": [
+			{
+				"name": "Amadeus 風ブートシーケンス",
+				"description": "起動ログとタイピング演出",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "ロゴイントロ演出",
+				"description": "メイン画面遷移前のブランディング",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "Live2D キャラクター表示",
+				"description": "Epsilon モデルとステージ",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "AI チャット（イプシロン人格）",
+				"description": "Gemini と JSON 感情付き応答",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "音声読み上げとリップシンク",
+				"description": "ElevenLabs と口パク同期",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "感情連動の表情・モーション",
+				"description": "emotion に応じた expression / motion",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "チャット履歴パネル",
+				"description": "折りたたみ履歴とメタ情報表示",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "いいねによる好み学習",
+				"description": "localStorage とプロンプト注入",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "モバイル向けレイアウト",
+				"description": "入力・ダイアログ・ビューポート対策",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "紅莉栖の画像データ作成",
+				"description": "『STEINS;GATE』のアマデウス牧瀬紅莉栖のビジュアルを自作する想定だったが、制作・運用のハードルを踏まえ現状は未対応。",
+				"state": "InProgress",
+				"statusLabel": "検討中"
+			},
+			{
+				"name": "チャット API の多様化",
+				"description": "Gemini 無料枠のリクエスト上限を踏まえ、他プロバイダの Web API への切替・併用・フォールバックを検討中。",
+				"state": "InProgress",
+				"statusLabel": "検討中"
+			}
+		],
+		"relatedReportSlugs": []
+	},
+	{
 		"slug": "myfinance",
 		"title": "MyFinance",
 		"tagline": "家庭の収支と資産を、わかりやすく管理する。",

@@ -44,6 +44,11 @@ button {
 	outline-offset: 3px;
 }
 	 
+/* フォーカス枠を出さない */
+:focus-visible {
+	outline: none;
+}
+
 /* Hero大見出しは枠を出さない */
 .hero__title:focus {
 	outline: none;

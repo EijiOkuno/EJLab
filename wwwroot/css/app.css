@@ -395,6 +395,115 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 	outline: none;
 }
 
+/* ---------- カード画像枠 ---------- */
+/* 画像がなくても、ネオン風の背景が見えるようにする */
+.project-card__image-wrap {
+	height: 150px;                 /* 画像エリアの高さ */
+	border-radius: 10px;           /* 角を丸くする */
+	margin-bottom: 16px;           /* 下の文字との間隔 */
+	overflow: hidden;              /* はみ出した画像を隠す */
+	background:
+		radial-gradient(circle at 30% 30%, #ff4d8d66, transparent 55%), /* ピンク光 */
+		radial-gradient(circle at 75% 70%, #ffb35c55, transparent 55%), /* アンバー光 */
+		var(--bg-soft);              /* ベース色 */
+}
+
+/* ---------- 進捗バー ---------- */
+/* バーの土台（灰色のレール） */
+.bar {
+	height: 6px;
+	background: #2a1a1f;
+	border-radius: 9px;
+	overflow: hidden;
+	margin-top: 8px;
+}
+
+/* バーの塗り部分（進捗 %)
+   HTML側で <i style="width:42%"></i> のように幅を指定する */
+.bar i {
+	display: block;
+	height: 100%;
+	background: linear-gradient(90deg, #ff4d8d, #ffb35c); /* ピンク→アンバー */
+}
+
+/* ---------- 2カラムレイアウト ---------- */
+/* Home の Reports/Blog、Detail の Phases/Features で使う */
+.two-col {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 狭い画面では1列 */
+	gap: 48px;
+}
+
+/* ---------- 記事リンクリスト ---------- */
+/* 1行 = 1記事へのリンク */
+.ln {
+	display: block;
+	width: 100%;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--border); /* 下線で区切る */
+	color: var(--text);
+}
+
+/* ホバー時にアクセント色へ */
+.ln:hover {
+	color: var(--accent);
+}
+
+/* ---------- 本文テキスト ---------- */
+.body-text {
+	max-width: 720px;              /* 読みやすい幅に制限 */
+	line-height: 1.9;              /* 行間を広めに */
+	color: var(--text-soft);
+	margin: 0 0 18px;
+}
+
+/* ---------- 進捗の1行表示 ---------- */
+/* 左: 名前、右: 状態ラベル */
+.row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--border);
+}
+
+/* ---------- 進捗ドット ---------- */
+.dot {
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;            /* 丸い点 */
+	margin-right: 8px;
+}
+
+.d0 { background: #6b5a52; }     /* Todo（未着手） */
+.d1 { background: #ffb35c; }     /* InProgress（進行中） */
+.d2 { background: #6fe0a0; }     /* Done（完了） */
+
+/* ---------- 記事詳細の上部ビジュアル ---------- */
+.article-hero {
+	height: 200px;
+	border-radius: 12px;
+	margin: 18px 0 26px;
+	background:
+		radial-gradient(circle at 30% 30%, #ff4d8d66, transparent 55%),
+		radial-gradient(circle at 75% 70%, #ffb35c55, transparent 55%),
+		var(--bg-soft);
+	border: 1px solid var(--border);
+}
+
+/* ---------- 記事内コード枠 ---------- */
+.code-block {
+	background: #140d10;
+	border: 1px solid #2a1a1f;
+	border-radius: 12px;
+	padding: 16px;
+	color: #ffcf99;
+	overflow: auto;                /* 長いコードは横スクロール */
+	font-size: 13px;
+}
+
 /* =========================================================
    ここから下は Blazor テンプレート標準のスタイル
    （エラー表示・ローディング表示など。基本はそのまま残す）

@@ -1,0 +1,131 @@
+/* =========================================================
+	 pages.css
+	 ページ固有（Hero / Detail / About / 記事）
+	 ========================================================= */
+
+.hero {
+	position: relative;
+	text-align: center;
+	padding: 110px 48px 90px;
+	overflow: hidden;
+}
+
+.hero__glow {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(26px);
+	pointer-events: none;
+}
+
+.hero__content {
+	position: relative;
+	z-index: 2;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.hero__title {
+	font-family: var(--font-display);
+	font-size: clamp(60px, 11vw, 140px);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	margin: 0;
+	line-height: 1;
+	color: #ffe9f1;
+	text-shadow:
+		0 0 6px #fff,
+		0 0 22px var(--neon),
+		0 0 60px #ff2d78,
+		0 0 110px #ff2d78;
+}
+
+.hero__tagline {
+	font-family: var(--font-display);
+	font-size: clamp(24px, 3.4vw, 38px);
+	margin: 22px 0 6px;
+	color: #ffcf99;
+	font-style: italic;
+	text-shadow: 0 0 18px #ffb35c88;
+}
+
+.hero__lead {
+	color: var(--text-muted);
+	margin: 0 0 34px;
+}
+
+.hero-divider {
+	height: 10px;
+	background: linear-gradient(#6a4222, #2a1a10);
+	box-shadow: 0 0 30px #ffb35c55;
+}
+
+.project-detail,
+.about-page {
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: 40px 48px 0;
+}
+
+.project-detail__tagline {
+	font-family: var(--font-display);
+	font-size: 24px;
+	font-style: italic;
+	color: #ffcf99;
+	margin: 0 0 24px;
+}
+
+.project-detail__title {
+	font-family: var(--font-display);
+	font-size: 52px;
+	font-weight: 600;
+	margin: 0 0 6px;
+}
+
+.detail-block {
+	padding-block: 1.25rem;
+	border-top: 1px solid var(--border);
+}
+
+.detail-block h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1.1rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--accent);
+	font-family: var(--font-body);
+	font-weight: 500;
+}
+
+.detail-block p,
+.detail-block li {
+	color: var(--text-soft);
+	line-height: 1.9;
+}
+
+.project-detail__image-wrap {
+	margin: 24px 0;
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px solid var(--border);
+}
+
+.article-hero {
+	height: 200px;
+	border-radius: 12px;
+	margin: 18px 0 26px;
+	background:
+		radial-gradient(circle at 30% 30%, #ff4d8d66, transparent 55%),
+		radial-gradient(circle at 75% 70%, #ffb35c55, transparent 55%),
+		var(--bg-soft);
+	border: 1px solid var(--border);
+}
+
+.code-block {
+	background: #140d10;
+	border: 1px solid #2a1a1f;
+	border-radius: 12px;
+	padding: 16px;
+	color: #ffcf99;
+	overflow: auto;
+	font-size: 13px;
+}

@@ -1,0 +1,93 @@
+/* =========================================================
+	 responsive.css
+	 スマホ向け上書きをまとめる
+	 ========================================================= */
+
+@media (max-width: 768px) {
+/* --- ハンバーガー表示 --- */
+.nav-toggle {
+	display: grid;
+}
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	padding: 12px 20px;
+}
+
+.site-nav {
+	display: none;
+	width: 100%;
+	flex-direction: column;
+	gap: 0;
+	padding-top: 8px;
+}
+
+.site-nav.is-open {
+	display: flex;
+}
+
+.site-nav a {
+	padding: 14px 4px;
+	border-bottom: 1px solid var(--border);
+	min-height: 44px;
+}
+
+.site-nav a.active {
+	border-bottom-color: var(--accent);
+}
+
+/* --- 余白・文字サイズ --- */
+.site-header,
+.sec,
+.hero,
+.project-detail,
+.about-page,
+.site-footer,
+.article-detail {
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+.hero {
+	padding-top: 64px;
+	padding-bottom: 56px;
+}
+
+.hero__title {
+	font-size: clamp(48px, 16vw, 84px);
+}
+
+.h2,
+.section__title {
+	font-size: 28px;
+}
+
+.project-detail__title {
+	font-size: 32px;
+}
+
+.project-detail__tagline {
+	font-size: 20px;
+}
+
+.sec {
+	padding-top: 40px;
+}
+
+.two-col {
+	gap: 28px;
+}
+
+.site-footer {
+	padding-top: 56px;
+	padding-bottom: 28px;
+	gap: 8px;
+}
+
+.button {
+	width: 100%;
+	text-align: center;
+}
+}

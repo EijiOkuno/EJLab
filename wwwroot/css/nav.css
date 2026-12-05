@@ -1,0 +1,35 @@
+/* =========================================================
+	 nav.css
+	 ハンバーガーメニュー（見た目本体）
+	 ※スマホ時の表示切替は responsive.css に集約
+	 ========================================================= */
+
+.nav-toggle {
+	display: none;               /* PCでは非表示（responsive で表示） */
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	gap: 3px;
+	background: transparent;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+
+.nav-toggle__bar {
+	display: block;
+	width: 18px;
+	height: 2px;
+	background: var(--text);
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* メニュー開時：三本線を × に近づける */
+.site-header:has(.site-nav.is-open) .nav-toggle__bar:nth-child(1) {
+	transform: translateY(5px) rotate(45deg);
+}
+.site-header:has(.site-nav.is-open) .nav-toggle__bar:nth-child(2) {
+	opacity: 0;
+}
+.site-header:has(.site-nav.is-open) .nav-toggle__bar:nth-child(3) {
+	transform: translateY(-5px) rotate(-45deg);
+}

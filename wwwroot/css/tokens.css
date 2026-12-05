@@ -1,0 +1,20 @@
+/* =========================================================
+	tokens.css
+	色・フォント・サイズなどのデザイン変数
+	 ========================================================= */
+
+:root {
+	--bg: #0a0608;                 /* メイン背景 */
+	--bg-elevated: #140d10;        /* サブ背景 */
+	--bg-soft: #1c1013;            /* ソフト背景 */
+	--border: #2a1a1f;             /* 境界線 */
+	--text: #f3e9e1;               /* メイン文字 */
+	--text-muted: #b9a79c;         /* サブ文字 */
+	--text-soft: #d8c6ba;          /* 本文向け文字 */
+	--accent: #ffb35c;             /* アンバー */
+	--neon: #ff4d8d;               /* ネオンピンク */
+	--neon-soft: #ff8fb8;          /* ネオンピンク（弱） */
+	--max-width: 1200px;             /* コンテンツ最大幅 */
+	--font-body: Inter, "Noto Sans JP", sans-serif;
+	--font-display: "Cormorant Garamond", "Noto Sans JP", serif;
+}

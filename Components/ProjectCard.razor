@@ -1,15 +1,17 @@
 @*
-	プロジェクトカード
+  プロジェクトカード
+  画像・タイトル・状況・概要・カテゴリ・進捗バーを表示
 *@
 
-@* 親コンポーネントから渡されるプロジェクト1件 *@
 @code {
+	@* 親から渡されるプロジェクト1件 *@
 	[Parameter, EditorRequired]
 	public Project Project { get; set; } = default!;
 }
 
-
+@* カード全体を詳細ページへのリンクにする *@
 <a class="project-card" href="@($"/projects/{Project.Slug}")">
+	@* 画像エリア *@
 	<div class="project-card__image-wrap">
 		@if (!string.IsNullOrWhiteSpace(Project.ImagePath))
 		{
@@ -19,31 +21,33 @@
 					 loading="lazy" />
 		}
 	</div>
-	
+
+	@* タイトルと開発状況 *@
 	<div class="project-card__meta">
 		<h3 class="project-card__title">@Project.Title</h3>
 		<span class="project-card__status">@GetStatusLabel(Project.Status)</span>
 	</div>
-	
+
+	@* 短い概要 *@
 	<p class="project-card__summary">@Project.Summary</p>
 	
-	<ul class="tech-list">
-		@foreach (var tech in Project.Technologies.Take(4))
-		{
-			<li class="tech-list__item">@tech</li>
-		}
-	</ul>
+	@* カテゴリpill *@
+	<span class="tg">@Project.Category</span>
+	
+	@* 進捗バー（Progress は 0〜100） *@
+	<div class="bar" aria-hidden="true">
+		<i style="width:@Project.Progress%"></i>
+	</div>
+	<p class="mt" style="margin:8px 0 0;">進捗 @Project.Progress%</p>
 </a>
 
 @code {
-	/// <summary>
-  /// 開発状況の表示用ラベルを返す。
-  /// </summary>
-  private static string GetStatusLabel(ProjectStatus status) => status switch
-  {
+	/// <summary>開発状況の日本語ラベル</summary>
+	private static string GetStatusLabel(ProjectStatus status) => status switch
+	{
 		ProjectStatus.Planning => "企画中",
 		ProjectStatus.InDevelopment => "開発中",
 		ProjectStatus.Completed => "完成",
 		_ => status.ToString()
-  };
+	};
 }

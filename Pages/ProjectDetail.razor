@@ -1,156 +1,243 @@
 @*
-	制作物詳細ページ
-	URL: /projects/{slug}
-	仕様で重視する「なぜ・どう設計・何を学んだか」を表示する
+  =========================================================
+  制作物詳細ページ
+  URL例: /projects/myfinance
+  役割:
+  - プロジェクト詳細を表示する
+  - 進捗バー / 工程 / 機能進捗 / 関連レポートも表示する
+  =========================================================
 *@
 @page "/projects/{Slug}"
 @inject ProjectService ProjectService
-@inject NavigationManager Navigation
+@inject ArticleService ArticleService
 
 <PageTitle>
 	@(_project is null ? "Project" : $"{_project.Title} — EJ LAB")
 </PageTitle>
 
+@* ---------- 読み込み中 ---------- *@
 @if (_isLoading)
 {
-	<p>読み込み中...</p>
+	<p class="sec mt">読み込み中...</p>
 }
+@* ---------- 見つからない場合 ---------- *@
 else if (_project is null)
 {
-	@* slug が存在しない場合 *@
-	<section class="section">
-		<h1>Project not found</h1>
-		<p>指定されたプロジェクトは見つかりませんでした。</p>
-		<a class="button" href="/projects">Projects 一覧へ戻る</a>
+	<section class="sec">
+			<h1 class="h2">Project not found</h1>
+			<p class="mt">指定されたプロジェクトは見つかりませんでした。</p>
+			<a class="button" href="/projects">← Projects</a>
 	</section>
 }
+@* ---------- 見つかった場合 ---------- *@
 else
 {
-	<article class="project-detail">
-		@* ---------- 見出し ---------- *@
-		<header class="project-detail__header">
-			<p class="project-detail__category">@_project.Category</p>
+	<article class="sec project-detail">
+
+			@* 一覧へ戻る *@
+			<a class="mt" href="/projects">← Projects</a>
+
+			@* ===== 見出し ===== *@
+			<p class="eb" style="margin-top:20px;">
+					@GetStatusLabel(_project.Status)
+			</p>
 			<h1 class="project-detail__title">@_project.Title</h1>
 			<p class="project-detail__tagline">@_project.Tagline</p>
-			<p class="project-detail__status">状況：@GetStatusLabel(_project.Status)</p>
-		</header>
-		
-		@* ---------- 画像 ---------- *@
-		@if (!string.IsNullOrWhiteSpace(_project.ImagePath))
-		{
-			<div class="project-detail__image-wrap">
-				<img src="@_project.ImagePath"
-						 alt="@_project.ImageAlt"
-						 loading="lazy"
-						 class="project-detail__image" />
+			<p class="body-text">@_project.Description</p>
+
+			@* ===== 進捗バー（Progress は 0〜100） ===== *@
+			<div style="margin:24px 0 8px;max-width:720px;">
+					<div class="bar" aria-hidden="true">
+							<i style="width:@_project.Progress%"></i>
+					</div>
+					<p class="mt">全体の進捗 @_project.Progress%</p>
 			</div>
-		}
-		
-		@* ---------- 概要 ---------- *@
-		<section class="detail-block">
-			<h2>プロジェクト概要</h2>
-			<p>@_project.Description</p>
-		</section>
-		
-		@* ---------- 背景・目的 ---------- *@
-		<section class="detail-block">
-			<h2>開発背景・目的</h2>
-			<p>@_project.Background</p>
-		</section>
-		
-		@* ---------- 主な機能 ---------- *@
-		<section class="detail-block">
-			<h2>主な機能</h2>
-			<ul>
-				@foreach (var feature in _project.Features)
-				{
-					<li>@feature</li>
-				}
-			</ul>
-		</section>
-		
-		@* ---------- 技術スタック ---------- *@
-		<section class="detail-block">
-			<h2>使用技術・技術スタック</h2>
-			<ul class="tech-list">
-				@foreach (var tech in _project.Technologies)
-				{
-					<li class="tech-list__item">@tech</li>
-				}
-			</ul>
-		</section>
 
-		@* ---------- システム構成 ---------- *@
-		<section class="detail-block">
-			<h2>システム構成</h2>
-			<p>@_project.Architecture</p>
-		</section>
-		
-		@* ---------- 課題と解決 ---------- *@
-		<section class="detail-block">
-			<h2>技術的な課題と解決方法</h2>
-			<p>@_project.Challenges</p>
-		</section>
-		
-		@* ---------- 学び ---------- *@
-		<section class="detail-block">
-			<h2>開発を通じて学んだこと</h2>
-			<p>@_project.Learnings</p>
-		</section>
-
-		@* ---------- 今後 ---------- *@
-		<section class="detail-block">
-			<h2>今後の改善予定</h2>
-			<p>@_project.FuturePlans</p>
-		</section>
-
-		@* ---------- 外部リンク ---------- *@
-		<section class="detail-block detail-block--links">
-			<h2>リンク</h2>
-			<div class="link-row">
-				@if (!string.IsNullOrWhiteSpace(_project.GitHubUrl))
-				{
-					<a class="button" href="@_project.GitHubUrl" target="_blank" rel="noopener noreferrer">
-						GitHub
-					</a>
-				}
-				@if (!string.IsNullOrWhiteSpace(_project.DemoUrl))
-				{
-					<a class="button button--ghost" href="@_project.DemoUrl" target="_blank" rel="noopener noreferrer">
-						Demo
-					</a>
-				}
-				<a class="text-link" href="/projects">一覧へ戻る</a>
+			@* ===== 使用技術タグ ===== *@
+			<div style="margin-bottom:12px;">
+					@foreach (var tech in _project.Technologies)
+					{
+							<span class="tg">@tech</span>
+					}
 			</div>
-		</section>
+
+			@* ===== 画像 ===== *@
+			@if (!string.IsNullOrWhiteSpace(_project.ImagePath))
+			{
+					<div class="project-detail__image-wrap">
+							<img class="project-detail__image"
+									src="@_project.ImagePath"
+									alt="@_project.ImageAlt"
+									loading="lazy" />
+					</div>
+			}
+
+			@* ===== 工程 / 機能進捗（2カラム） ===== *@
+			<div class="two-col" style="margin-top:40px;">
+					<div>
+							<h3 class="eb">Development Phases</h3>
+							@foreach (var phase in _project.Phases)
+							{
+									<div class="row">
+											<span>
+													<i class="dot @GetDotClass(phase.State)"></i>
+													@phase.Name
+													<span class="mt"> @phase.Description</span>
+											</span>
+											<span class="mt">@phase.StatusLabel</span>
+									</div>
+							}
+					</div>
+
+					<div>
+							<h3 class="eb">Feature Progress</h3>
+							@foreach (var feature in _project.FeatureProgress)
+							{
+									<div class="row">
+											<span>
+													<i class="dot @GetDotClass(feature.State)"></i>
+													@feature.Name
+											</span>
+											<span class="mt">@feature.StatusLabel</span>
+									</div>
+							}
+					</div>
+			</div>
+
+			@* ===== 詳細説明 ===== *@
+			<section class="detail-block">
+					<h2>開発背景・目的</h2>
+					<p>@_project.Background</p>
+			</section>
+
+			<section class="detail-block">
+					<h2>主な機能</h2>
+					<ul>
+							@foreach (var feature in _project.Features)
+							{
+									<li>@feature</li>
+							}
+					</ul>
+			</section>
+
+			<section class="detail-block">
+					<h2>システム構成</h2>
+					<p>@_project.Architecture</p>
+			</section>
+
+			<section class="detail-block">
+					<h2>技術的な課題と解決方法</h2>
+					<p>@_project.Challenges</p>
+			</section>
+
+			<section class="detail-block">
+					<h2>開発を通じて学んだこと</h2>
+					<p>@_project.Learnings</p>
+			</section>
+
+			<section class="detail-block">
+					<h2>今後の改善予定</h2>
+					<p>@_project.FuturePlans</p>
+			</section>
+
+			@* ===== 関連レポート ===== *@
+			<section class="detail-block">
+					<h2>Related Reports</h2>
+					@if (_relatedReports.Count == 0)
+					{
+							<p class="mt">関連レポートはまだありません。</p>
+					}
+					else
+					{
+							@foreach (var report in _relatedReports)
+							{
+									<a class="ln" href="@($"/reports/{report.Slug}")">
+											@report.Number @report.Title
+									</a>
+							}
+					}
+			</section>
+
+			@* ===== 外部リンク ===== *@
+			<section class="detail-block detail-block--links">
+					<h2>リンク</h2>
+					<div class="link-row">
+							@if (!string.IsNullOrWhiteSpace(_project.GitHubUrl))
+							{
+									<a class="button" href="@_project.GitHubUrl"
+										target="_blank" rel="noopener noreferrer">GitHub</a>
+							}
+							@if (!string.IsNullOrWhiteSpace(_project.DemoUrl))
+							{
+									<a class="button button--ghost" href="@_project.DemoUrl"
+										target="_blank" rel="noopener noreferrer">Demo</a>
+							}
+							<a class="text-link" href="/projects">一覧へ戻る</a>
+					</div>
+			</section>
 	</article>
 }
 
 @code {
 	/// <summary>
-	/// ルートパラメータ /projects/{Slug} から渡される値
+	/// URL の {Slug} が入る（例: myfinance）
 	/// </summary>
 	[Parameter]
 	public string Slug { get; set; } = string.Empty;
 
+	// 表示するプロジェクト（無い場合は null）
 	private Project? _project;
+
+	// このプロジェクトに紐づくレポート一覧
+	private IReadOnlyList<Article> _relatedReports = Array.Empty<Article>();
+
+	// true のあいだは「読み込み中」を表示
 	private bool _isLoading = true;
 
 	/// <summary>
-	/// 初回表示時に slug でプロジェクトを取得する。
+	/// ページ表示時 / slug 変更時にデータを読み込む
 	/// </summary>
 	protected override async Task OnParametersSetAsync()
 	{
 		_isLoading = true;
+
+		// 1) プロジェクト本体を取得
 		_project = await ProjectService.GetProjectAsync(Slug);
+
+		// 2) 関連レポートを取得（プロジェクトがあるときだけ）
+		if (_project is null)
+		{
+			_relatedReports = Array.Empty<Article>();
+		}
+		else
+		{
+			_relatedReports = await ArticleService.GetReportsBySlugsAsync(
+				_project.RelatedReportSlugs);
+		}
+
 		_isLoading = false;
 	}
-	
+
+	/// <summary>
+	/// 開発状況 enum → 日本語ラベル
+	/// </summary>
 	private static string GetStatusLabel(ProjectStatus status) => status switch
 	{
 		ProjectStatus.Planning => "企画中",
 		ProjectStatus.InDevelopment => "開発中",
 		ProjectStatus.Completed => "完成",
 		_ => status.ToString()
+	};
+
+	/// <summary>
+	/// 進捗状態 → CSSクラス
+	/// Todo=d0 / InProgress=d1 / Done=d2
+	/// </summary>
+	private static string GetDotClass(ProgressState state) => state switch
+	{
+		ProgressState.Todo => "d0",
+		ProgressState.InProgress => "d1",
+		ProgressState.Done => "d2",
+		_ => "d0"
 	};
 }

@@ -156,18 +156,21 @@ else
 			@* ===== 外部リンク ===== *@
 			<section class="detail-block detail-block--links">
 					<h2>リンク</h2>
+					@* 左: 一覧へ戻る / 右: GitHub・Demo *@
 					<div class="link-row">
-							@if (!string.IsNullOrWhiteSpace(_project.GitHubUrl))
-							{
-									<a class="button" href="@_project.GitHubUrl"
-										target="_blank" rel="noopener noreferrer">GitHub</a>
-							}
-							@if (!string.IsNullOrWhiteSpace(_project.DemoUrl))
-							{
-									<a class="button button--ghost" href="@_project.DemoUrl"
-										target="_blank" rel="noopener noreferrer">Demo</a>
-							}
-							<a class="text-link" href="/projects">一覧へ戻る</a>
+							<a class="button button--back" href="/projects">一覧へ戻る</a>
+							<div class="link-row__actions">
+									@if (!string.IsNullOrWhiteSpace(_project.GitHubUrl))
+									{
+											<a class="button button--github" href="@_project.GitHubUrl"
+												target="_blank" rel="noopener noreferrer">GitHub</a>
+									}
+									@if (!string.IsNullOrWhiteSpace(_project.DemoUrl))
+									{
+											<a class="button button--demo" href="@_project.DemoUrl"
+												target="_blank" rel="noopener noreferrer">Demo</a>
+									}
+							</div>
 					</div>
 			</section>
 	</article>

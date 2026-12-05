@@ -90,4 +90,19 @@
 	width: 100%;
 	text-align: center;
 }
+
+/* 詳細ページのリンク行は横並びを維持 */
+.link-row {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.link-row .button {
+	width: auto;
+}
+
+.link-row__actions {
+	margin-left: 0;
+	justify-content: flex-end;
+}
 }

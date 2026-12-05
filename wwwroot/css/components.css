@@ -22,6 +22,30 @@
 	border: 1px solid var(--border);
 }
 
+/* 一覧へ戻る（控えめ） */
+.button--back {
+	background: transparent;
+	color: var(--text-soft);
+	border: 1px solid var(--border);
+}
+
+.button--back:hover {
+	border-color: var(--text-muted);
+	opacity: 1;
+}
+
+/* GitHub（灰色） */
+.button--github {
+	background: #5c534e;
+	color: var(--text);
+}
+
+/* Demo（黄色） */
+.button--demo {
+	background: var(--accent);
+	color: #0a0608;
+}
+
 .text-link { color: var(--accent); }
 .text-link:hover {
 	text-decoration: underline;
@@ -180,4 +204,13 @@
 	flex-wrap: wrap;
 	gap: 0.75rem;
 	align-items: center;
+	justify-content: space-between;
+}
+
+.link-row__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: center;
+	margin-left: auto;
 }

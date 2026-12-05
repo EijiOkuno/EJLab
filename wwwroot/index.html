@@ -3,43 +3,46 @@
 <html lang="ja">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- ブラウザタブに表示されるタイトル -->
-    <title>EJ LAB</title>
-    <base href="/" />
-    <link rel="preload" id="webassembly" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<!-- ブラウザタブに表示されるタイトル -->
+	<title>EJ LAB</title>
+	<base href="/" />
+	<link rel="preload" id="webassembly" />
 
-    <!-- 日本語対応フォント（IBM Plex Sans JP）を読み込む -->
-		<!-- モック準拠フォント: 見出し=Cormorant Garamond / 本文=Inter + Noto Sans JP -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
+	<!-- 日本語対応フォント（IBM Plex Sans JP）を読み込む -->
+	<!-- モック準拠フォント: 見出し=Cormorant Garamond / 本文=Inter + Noto Sans JP -->
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
 
-    <!-- アプリ共通CSS（ダークテーマ・レイアウト） -->
-    <link rel="stylesheet" href="css/app.css" />
-    <!-- If you add any scoped CSS files, uncomment the following to load them
-    <link href="EjLab.styles.css" rel="stylesheet" /> -->
-    <script type="importmap"></script>
+	<!-- ブラウザタブのアイコン -->
+	<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+	<!-- アプリ共通CSS（ダークテーマ・レイアウト） -->
+	<link rel="stylesheet" href="css/app.css" />
+	<!-- If you add any scoped CSS files, uncomment the following to load them
+	<link href="EjLab.styles.css" rel="stylesheet" /> -->
+  <script type="importmap"></script>
 </head>
 
 <body>
-    <!-- Blazor アプリのマウント先。読み込み完了までローディング表示 -->
-    <div id="app">
-        <svg class="loading-progress">
-            <circle r="40%" cx="50%" cy="50%" />
-            <circle r="40%" cx="50%" cy="50%" />
-        </svg>
-        <div class="loading-progress-text"></div>
-    </div>
+	<!-- Blazor アプリのマウント先。読み込み完了までローディング表示 -->
+	<div id="app">
+			<svg class="loading-progress">
+					<circle r="40%" cx="50%" cy="50%" />
+					<circle r="40%" cx="50%" cy="50%" />
+			</svg>
+			<div class="loading-progress-text"></div>
+	</div>
 
-    <!-- 実行時エラー発生時に表示されるUI（テンプレート標準） -->
-    <div id="blazor-error-ui">
-        An unhandled error has occurred.
-        <a href="." class="reload">Reload</a>
-        <span class="dismiss">🗙</span>
-    </div>
-    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+	<!-- 実行時エラー発生時に表示されるUI（テンプレート標準） -->
+	<div id="blazor-error-ui">
+			An unhandled error has occurred.
+			<a href="." class="reload">Reload</a>
+			<span class="dismiss">🗙</span>
+	</div>
+	<script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
 
 </html>

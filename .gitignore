@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Cloudflare Wrangler（ローカル認証・キャッシュ）
+.wrangler/
+# 任意: ローカル用の一時ZIPなど
+ejlab-wwwroot.zip

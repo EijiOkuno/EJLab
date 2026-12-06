@@ -144,8 +144,185 @@
 				"state": "InProgress",
 				"statusLabel": "検討中"
 			}
+		]
+	},
+	{
+		"slug": "scouter001",
+		"title": "スカウターver1",
+		"tagline": "人物をスキャンして戦闘力を測定する。",
+		"summary": "スマホ Web で体格特徴から「戦闘力」を測定するポータブルスキャナ。将来は ESP32 本体からも同じ API で測定・表示する想定です。",
+		"description": "カメラまたは写真から、体格（身長・体格・筋肉・フィジカル指数）を推定し、サーバー側の純関数で戦闘力を算出する。スマホ向けスキャナ UI と、ハードからも叩ける Analyze API まで実装済みです。",
+		"background": "ドラゴンボールが好きで、スカウターのように自分の戦闘力を測れたら面白いと思った。ホモ・サピエンスのなかで自分がどの程度の強さなのか、体格からざっくり知りたくて作り始めた。まずはスマホ Web と共通 API を固め、同じ契約で ESP32 本体からも直接 HTTPS 呼び出しできる形を見据えている。ハード本体の制作はこれから。",
+		"category": "Entertainment",
+		"status": "InDevelopment",
+		"technologies": [
+			"TypeScript",
+			"SvelteKit",
+			"Svelte 5",
+			"Tailwind CSS",
+			"Cloudflare Workers",
+			"Gemini API",
+			"MediaPipe",
+			"ESP32"
 		],
-		"relatedReportSlugs": []
+		"features": [
+			"カメラ撮影と自動スキャン",
+			"写真アップロード",
+			"MediaPipe による人物アウトライン",
+			"Gemini による体格推定",
+			"サーバー側の戦闘力算出",
+			"任意の身長入力（100–230 cm）",
+			"結果画面のカウントアップ演出",
+			"エラーコード付き失敗表示",
+			"ハード連携用 Analyze API",
+			"ESP32 スカウター本体での測定・表示（予定）"
+		],
+		"architecture": "クライアントが画像を multipart で POST /api/analyze に送り、Workers 上で体格推定と戦闘力算出を行う。MediaPipe アウトラインはスマホ UI 専用。将来の ESP32 も同じ API を Wi-Fi + HTTPS で呼び、レスポンスを本体に表示する想定。",
+		"challenges": "顔＋両肩のバストショットでも推定できる framing 設計。連続スキャンと MediaPipe 推論の競合回避。HEIC などスマホ由来画像の前処理。ESP32 向けに Origin なし multipart や MIME 未指定を許容しつつ、API キーを端末に置かない構成を維持すること。",
+		"learnings": "戦闘力は LLM に出させずサーバー純関数にすると再現性が高い。スマホとハードで同じ API 契約にしておくと、後から本体を足しやすい。ハードは Wi-Fi + HTTPS クライアントに徹し、オンデバイス ML を持たない方が運用が単純になる。",
+		"imagePath": "images/projects/scouter.webp",
+		"imageAlt": "スカウターß のスマホ UI（トップ・カメラ HUD・戦闘力結果）の画面イメージ",
+		"gitHubUrl": "https://github.com/EijiOkuno/ScoreCounter01",
+		"demoUrl": "https://scorecounter.xejiroux.workers.dev",
+		"isFeatured": true,
+		"sortOrder": 2,
+		"progress": 50,
+		"phases": [
+			{
+				"name": "要件・API設計",
+				"description": "体格指数・戦闘力式・エラーコード・multipart 契約",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "解析パイプライン",
+				"description": "画像バリデーション・Gemini 体格推定・戦闘力算出",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "SCOUTER UI",
+				"description": "トップ・カメラ HUD・結果画面のスキャナ風演出",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "カメラ体験",
+				"description": "自動スキャン・内外カメラ切替・身長入力・アップロード",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "アウトライン表示",
+				"description": "MediaPipe Selfie Segmenter による緑シルエット",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "ハード連携 API",
+				"description": "ESP32 が直接叩ける HTTPS Analyze API の契約と実装",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "ESP32 スカウター本体",
+				"description": "Wi-Fi + HTTPS 呼び出しと本体への結果表示。未着手",
+				"state": "Todo",
+				"statusLabel": "未着手"
+			}
+		],
+		"featureProgress": [
+			{
+				"name": "トップ画面（測定開始）",
+				"description": "PORTABLE SCANNER 風のエントリ",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "カメラ起動と自動スキャン",
+				"description": "連続解析と成功時の結果遷移",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "内外カメラ切替",
+				"description": "facingMode のフォールバック付き",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "写真アップロード解析",
+				"description": "ファイル選択から API 送信・結果遷移",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "MediaPipe 人物アウトライン",
+				"description": "idle / scanning / locked の強度切替（UI 専用）",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "Gemini 体格推定",
+				"description": "身長・体格・筋肉・フィジカル・framing JSON",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "戦闘力のサーバー算出",
+				"description": "体格指数から純関数で算出（再現性重視）",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "任意の身長入力",
+				"description": "100〜230 cm。指定時は AI 推定より優先",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "バストショット対応",
+				"description": "顔と両肩で framing を判定",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "結果・エラー表示",
+				"description": "カウントアップと NO_PERSON 等のコード表示",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "HEIC / 画像前処理",
+				"description": "クライアント JPEG 変換とサーバー MIME 判定",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "Analyze API（ハード向け契約）",
+				"description": "multipart・Origin なし許容。device_id / request_id は現状未使用",
+				"state": "Done",
+				"statusLabel": "完了"
+			},
+			{
+				"name": "ESP32 の HTTPS API 呼び出し",
+				"description": "本体が Wi-Fi 経由で /api/analyze を直接叩く。未着手",
+				"state": "Todo",
+				"statusLabel": "未着手"
+			},
+			{
+				"name": "スカウター本体への結果表示",
+				"description": "API レスポンスの戦闘力などをハード側に表示。未着手",
+				"state": "Todo",
+				"statusLabel": "未着手"
+			},
+			{
+				"name": "ESP32 ファーム・筐体制作",
+				"description": "ハードウェア本体の製作。未着手",
+				"state": "Todo",
+				"statusLabel": "未着手"
+			}
+		]
 	},
 	{
 		"slug": "myfinance",
@@ -173,7 +350,7 @@
 		"gitHubUrl": "",
 		"demoUrl": "",
 		"isFeatured": true,
-		"sortOrder": 2,
+		"sortOrder": 3,
 		"progress": 42,
 		"phases": [
 			{ "name": "要件定義", "description": "家計管理の対象範囲を整理", "state": "Done", "statusLabel": "完了" },
@@ -188,8 +365,7 @@
 			{ "name": "予算管理", "description": "", "state": "Todo", "statusLabel": "未着手" },
 			{ "name": "ダッシュボード", "description": "", "state": "Todo", "statusLabel": "未着手" },
 			{ "name": "CSVバックアップ", "description": "", "state": "Todo", "statusLabel": "未着手" }
-		],
-		"relatedReportSlugs": ["myfinance-data-model"]
+		]
 	},
 	{
 		"slug": "nextstorystudio",
@@ -217,7 +393,7 @@
 		"gitHubUrl": "",
 		"demoUrl": "",
 		"isFeatured": true,
-		"sortOrder": 3,
+		"sortOrder": 4,
 		"progress": 12,
 		"phases": [
 			{ "name": "企画", "description": "制作フローの仮説整理", "state": "InProgress", "statusLabel": "進行中" },
@@ -232,7 +408,6 @@
 			{ "name": "シーン管理", "description": "", "state": "Todo", "statusLabel": "未着手" },
 			{ "name": "AI動画生成", "description": "", "state": "Todo", "statusLabel": "未着手" },
 			{ "name": "動画の拡張・編集", "description": "", "state": "Todo", "statusLabel": "未着手" }
-		],
-		"relatedReportSlugs": ["nextstory-scope"]
+		]
 	}
 ]

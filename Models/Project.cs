@@ -52,6 +52,4 @@ public class Project
 	public List<ProgressItem> Phases { get; set; } = new();
 	/// <summary>機能ごとの進捗行</summary>
 	public List<ProgressItem> FeatureProgress { get; set; } = new();
-	/// <summary>関連レポートの slug 一覧（詳細の Related Reports 用）</summary>
-	public List<string> RelatedReportSlugs { get; set; } = new();
 }

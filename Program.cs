@@ -20,7 +20,7 @@ builder.Services.AddScoped(sp =>
 // プロジェクト情報サービス（Projects.json）
 builder.Services.AddScoped<ProjectService>();
 
-// 記事情報サービス（Reports.json / BlogPosts.json）
+// 記事情報サービス（BlogPosts.json）
 builder.Services.AddScoped<ArticleService>();
 
 // ホストを組み立ててアプリを起動する

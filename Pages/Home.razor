@@ -1,6 +1,6 @@
 ﻿@*
 	トップページ
-	Hero → Featured → Latest Reports/Blog → About導線
+	Hero → Featured → About導線
 *@
 @page "/"
 @inject ProjectService ProjectService
@@ -49,49 +49,6 @@
 	}
 </section>
 
-@* ---------- Latest Reports / Blog ---------- *@
-<section class="sec">
-	<div class="two-col">
-		<div>
-			<p class="eb">How I Build</p>
-			<h2 class="h2">Latest Reports</h2>
-				@if (_reports is null)
-				{
-					<p class="mt">読み込み中...</p>
-				}
-				else
-				{
-					@foreach (var report in _reports)
-					{
-						<a class="ln" href="@($"/reports/{report.Slug}")">
-							<span class="mt">@report.Category · @report.Date</span><br />
-								@report.Number @report.Title
-						</a>
-					}
-				}
-		</div>
-
-		<div>
-			<p class="eb">What I Think</p>
-			<h2 class="h2">Latest Blog</h2>
-				@if (_blogs is null)
-				{
-					<p class="mt">読み込み中...</p>
-				}
-				else
-				{
-					@foreach (var blog in _blogs)
-					{
-						<a class="ln" href="@($"/blog/{blog.Slug}")">
-							<span class="mt">@blog.Category · @blog.Date</span><br />
-								@blog.Title
-						</a>
-					}
-				}
-    </div>
-	</div>
-</section>
-
 @* ---------- About 導線 ---------- *@
 <section class="sec" style="padding-bottom:48px;">
 	<p class="eb">Who's behind the bar</p>
@@ -105,14 +62,12 @@
 
 @code {
 	private IReadOnlyList<Project>? _featured;
-	private IReadOnlyList<Article>? _reports;
 	private IReadOnlyList<Article>? _blogs;
 
 	protected override async Task OnInitializedAsync()
 	{
 		// トップに出す3種のデータをまとめて読む
 		_featured = await ProjectService.GetFeaturedProjectsAsync();
-		_reports = await ArticleService.GetLatestReportsAsync();
 		_blogs = await ArticleService.GetLatestBlogsAsync();
 	}
 }

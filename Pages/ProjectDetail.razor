@@ -4,12 +4,11 @@
   URL例: /projects/myfinance
   役割:
   - プロジェクト詳細を表示する
-  - 進捗バー / 工程 / 機能進捗 / 関連レポートも表示する
+  - 進捗バー / 工程 / 機能進捗　を表示する
   =========================================================
 *@
 @page "/projects/{Slug}"
 @inject ProjectService ProjectService
-@inject ArticleService ArticleService
 
 <PageTitle>
 	@(_project is null ? "Project" : $"{_project.Title} — EJ LAB")
@@ -135,24 +134,6 @@ else
 					<p>@_project.Learnings</p>
 			</section>
 
-			@* ===== 関連レポート ===== *@
-			<section class="detail-block">
-					<h2>Related Reports</h2>
-					@if (_relatedReports.Count == 0)
-					{
-							<p class="mt">関連レポートはまだありません。</p>
-					}
-					else
-					{
-							@foreach (var report in _relatedReports)
-							{
-									<a class="ln" href="@($"/reports/{report.Slug}")">
-											@report.Number @report.Title
-									</a>
-							}
-					}
-			</section>
-
 			@* ===== 外部リンク ===== *@
 			<section class="detail-block detail-block--links">
 					<h2>リンク</h2>
@@ -186,9 +167,6 @@ else
 	// 表示するプロジェクト（無い場合は null）
 	private Project? _project;
 
-	// このプロジェクトに紐づくレポート一覧
-	private IReadOnlyList<Article> _relatedReports = Array.Empty<Article>();
-
 	// true のあいだは「読み込み中」を表示
 	private bool _isLoading = true;
 
@@ -201,17 +179,6 @@ else
 
 		// 1) プロジェクト本体を取得
 		_project = await ProjectService.GetProjectAsync(Slug);
-
-		// 2) 関連レポートを取得（プロジェクトがあるときだけ）
-		if (_project is null)
-		{
-			_relatedReports = Array.Empty<Article>();
-		}
-		else
-		{
-			_relatedReports = await ArticleService.GetReportsBySlugsAsync(
-				_project.RelatedReportSlugs);
-		}
 
 		_isLoading = false;
 	}
